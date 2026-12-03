@@ -1,4 +1,8 @@
+use std::collections::HashSet;
 use crate::days_module::day::Day;
+use helpers::grid::grid::Grid;
+use helpers::grid::grid_index::GridIndex;
+use std::str::FromStr;
 
 pub struct Day03 {}
 
@@ -11,8 +15,46 @@ impl Day for Day03 {
         3
     }
 
-    fn part_a(&self, _input: &String) -> String {
-        "".to_string()
+    fn part_a(&self, input: &String) -> String {
+        let grid = Grid::from_str(input).unwrap();
+        let coordinates_set = grid
+            .iter()
+            .filter(|c| c.value == '#')
+            .map(|c| c.index)
+            .collect::<HashSet<GridIndex>>();
+
+        let mut square_count= 0;
+
+        // For each pair, check if set.
+        for first in coordinates_set.iter() {
+            for second in coordinates_set.iter() {
+                if first == second {
+                    continue;
+                }
+
+                // Avoid double counting.
+                if first.x > second.x {
+                    continue;
+                }
+
+                // Look for an existing edge only.
+                if first.y != second.y {
+                    continue;
+                }
+
+                // Deltas are guaranteed positive.
+                let x_delta = second.x - first.x;
+
+                let third = GridIndex{ x: first.x, y: first.y + x_delta };
+                let fourth = GridIndex{ x: second.x, y: second.y + x_delta };
+
+                if coordinates_set.contains(&third) && coordinates_set.contains(&fourth) {
+                    square_count += 1;
+                }
+            }
+        }
+
+        square_count.to_string()
     }
 
     fn part_b(&self, _input: &String) -> String {

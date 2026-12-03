@@ -1,6 +1,7 @@
 use days::days_module::day::Day;
 use days::days_module::day_01::Day01;
 use days::days_module::day_02::Day02;
+use days::days_module::day_03::Day03;
 use helpers::fetch_input_with_cache;
 use helpers::submit_answer;
 use std::time::Instant;
@@ -21,7 +22,7 @@ async fn main() {
     let mut days: Vec<Box<dyn Day>> = Vec::new();
     days.push(Box::new(Day01 {}));
     days.push(Box::new(Day02 {}));
-    // days.push(Box::new(Day03 {}));
+    days.push(Box::new(Day03 {}));
     // days.push(Box::new(Day04 {}));
     // days.push(Box::new(Day05 {}));
     // days.push(Box::new(Day06 {}));
