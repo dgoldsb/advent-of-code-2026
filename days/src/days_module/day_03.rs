@@ -1,7 +1,7 @@
-use std::collections::HashSet;
 use crate::days_module::day::Day;
 use helpers::grid::grid::Grid;
 use helpers::grid::grid_index::GridIndex;
+use std::collections::HashSet;
 use std::str::FromStr;
 
 pub struct Day03 {}
@@ -23,7 +23,7 @@ impl Day for Day03 {
             .map(|c| c.index)
             .collect::<HashSet<GridIndex>>();
 
-        let mut square_count= 0;
+        let mut square_count = 0;
 
         // For each pair, check if set.
         for first in coordinates_set.iter() {
@@ -45,8 +45,14 @@ impl Day for Day03 {
                 // Deltas are guaranteed positive.
                 let x_delta = second.x - first.x;
 
-                let third = GridIndex{ x: first.x, y: first.y + x_delta };
-                let fourth = GridIndex{ x: second.x, y: second.y + x_delta };
+                let third = GridIndex {
+                    x: first.x,
+                    y: first.y + x_delta,
+                };
+                let fourth = GridIndex {
+                    x: second.x,
+                    y: second.y + x_delta,
+                };
 
                 if coordinates_set.contains(&third) && coordinates_set.contains(&fourth) {
                     square_count += 1;
@@ -65,7 +71,7 @@ impl Day for Day03 {
             .map(|c| c.index)
             .collect::<HashSet<GridIndex>>();
 
-        let mut square_count= 0;
+        let mut square_count = 0;
 
         // For each pair, check if set.
         for first in coordinates_set.iter() {
@@ -93,8 +99,14 @@ impl Day for Day03 {
                     continue;
                 }
 
-                let third = GridIndex{ x: first.x - y_delta, y: first.y + x_delta };
-                let fourth = GridIndex{ x: second.x - y_delta, y: second.y + x_delta };
+                let third = GridIndex {
+                    x: first.x - y_delta,
+                    y: first.y + x_delta,
+                };
+                let fourth = GridIndex {
+                    x: second.x - y_delta,
+                    y: second.y + x_delta,
+                };
 
                 if coordinates_set.contains(&third) && coordinates_set.contains(&fourth) {
                     square_count += 1;

@@ -1,21 +1,13 @@
-use std::collections::HashMap;
 use crate::days_module::day::Day;
+use std::collections::HashMap;
 
 pub struct Day02 {}
 
 fn find_distance(input: &String) -> String {
     let mut distance_travelled = 0;
     let mut index = 0;
-    let char_to_index_map = HashMap::from(
-        [
-            ('r', 0),
-            ('o', 1),
-            ('y', 2),
-            ('g', 3),
-            ('b', 4),
-            ('v', 5),
-        ]
-    );
+    let char_to_index_map =
+        HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
 
     for c in input.chars() {
         let new_index = char_to_index_map[&c];
@@ -44,16 +36,8 @@ impl Day for Day02 {
     }
 
     fn part_b(&self, input: &String) -> String {
-        let char_to_index_map = HashMap::from(
-            [
-                ('r', 0),
-                ('o', 5),
-                ('y', 4),
-                ('g', 3),
-                ('b', 2),
-                ('v', 1),
-            ]
-        );
+        let char_to_index_map =
+            HashMap::from([('r', 0), ('o', 5), ('y', 4), ('g', 3), ('b', 2), ('v', 1)]);
         let mut chars = input.chars().collect::<Vec<char>>();
         chars.sort_by(|a, b| char_to_index_map[a].cmp(&char_to_index_map[b]));
         let rearranged_input = chars.iter().collect::<String>();

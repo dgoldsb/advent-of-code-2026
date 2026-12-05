@@ -1,5 +1,5 @@
-use std::collections::HashMap;
 use crate::days_module::day::Day;
+use std::collections::HashMap;
 
 pub struct Day01 {}
 
@@ -14,7 +14,10 @@ impl Day for Day01 {
 
     fn part_a(&self, input: &String) -> String {
         // Parse input.
-        let identifiers = input.split("\n").map(|line| line.parse::<usize>().unwrap()).collect::<Vec<usize>>();
+        let identifiers = input
+            .split("\n")
+            .map(|line| line.parse::<usize>().unwrap())
+            .collect::<Vec<usize>>();
 
         // Count frequency of each input.
         let mut counts = HashMap::new();
@@ -33,7 +36,10 @@ impl Day for Day01 {
 
     fn part_b(&self, input: &String) -> String {
         // Parse input.
-        let identifiers = input.split("\n").map(|line| line.parse::<usize>().unwrap()).collect::<Vec<usize>>();
+        let identifiers = input
+            .split("\n")
+            .map(|line| line.parse::<usize>().unwrap())
+            .collect::<Vec<usize>>();
 
         // Count frequency of each input.
         let mut counts = HashMap::new();

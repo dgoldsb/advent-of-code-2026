@@ -1,7 +1,7 @@
-use std::collections::HashSet;
-use std::sync::LazyLock;
 use crate::days_module::day::Day;
 use regex::Regex;
+use std::collections::HashSet;
+use std::sync::LazyLock;
 
 pub struct Day05 {}
 
@@ -28,7 +28,9 @@ fn apply_operation(operation: &str, number: usize) -> usize {
         format!("{number:o}").parse::<usize>().unwrap()
     } else if let Some(c) = REPLACE.captures(operation) {
         let s = number.to_string();
-        s.replace(c.get(1).unwrap().as_str(), c.get(2).unwrap().as_str()).parse::<usize>().unwrap()
+        s.replace(c.get(1).unwrap().as_str(), c.get(2).unwrap().as_str())
+            .parse::<usize>()
+            .unwrap()
     } else {
         panic!("Unknown operation {}", operation);
     }

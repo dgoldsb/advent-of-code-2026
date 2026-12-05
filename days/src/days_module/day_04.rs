@@ -1,8 +1,7 @@
-use std::collections::HashMap;
 use crate::days_module::day::Day;
+use std::collections::HashMap;
 
 pub struct Day04 {}
-
 
 fn test_instructions(input: &str, template_length: &usize) -> bool {
     let chars = input.chars().collect::<Vec<char>>();
@@ -52,7 +51,11 @@ impl Day for Day04 {
     }
 
     fn part_a(&self, input: &String) -> String {
-        input.split("\n").map(|l| count_instructions(l)).sum::<usize>().to_string()
+        input
+            .split("\n")
+            .map(|l| count_instructions(l))
+            .sum::<usize>()
+            .to_string()
     }
 
     fn part_b(&self, input: &String) -> String {
