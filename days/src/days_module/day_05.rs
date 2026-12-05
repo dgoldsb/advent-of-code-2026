@@ -36,6 +36,42 @@ fn apply_operation(operation: &str, number: usize) -> usize {
     }
 }
 
+fn find_all(input: &String, limit: bool) -> usize {
+    let operations = input.split_whitespace().collect::<Vec<_>>();
+
+    let mut queue: Vec<(usize, usize)> = vec![(0, 0)];
+    let mut visited = HashSet::new();
+
+    while !queue.is_empty() {
+        let (current, iteration) = queue.pop().unwrap();
+
+        for &operation in &operations {
+            let new = apply_operation(operation, current);
+            let new_iteration = iteration + 1;
+
+            // If over 4 digits, do not add.
+            if new.to_string().len() > 4 {
+                continue;
+            }
+
+            // If visited, do not add.
+            if visited.contains(&new) {
+                continue;
+            }
+
+            visited.insert(new);
+
+            // Only if limited, skip add to queue.
+            if limit && new_iteration > 2 {
+                continue;
+            }
+
+            queue.push((new, new_iteration));
+        }
+    }
+    visited.iter().sum()
+}
+
 impl Day for Day05 {
     fn get_id(&self) -> String {
         "day_05".to_string()
@@ -46,29 +82,11 @@ impl Day for Day05 {
     }
 
     fn part_a(&self, input: &String) -> String {
-        // Brute force baby! Maybe some caching?
-        let operations = input.split_whitespace().collect::<Vec<_>>();
-        let mut outputs = HashSet::new();
-
-        let start = 0;
-        for &o in &operations {
-            let first = apply_operation(o, start);
-            outputs.insert(first);
-            for &oo in &operations {
-                let second = apply_operation(oo, first);
-                outputs.insert(second);
-                for &ooo in &operations {
-                    let third = apply_operation(ooo, second);
-                    outputs.insert(third);
-                }
-            }
-        }
-
-        outputs.iter().sum::<usize>().to_string()
+        find_all(input, true).to_string()
     }
 
-    fn part_b(&self, _input: &String) -> String {
-        "".to_string()
+    fn part_b(&self, input: &String) -> String {
+        find_all(input, false).to_string()
     }
 }
 
