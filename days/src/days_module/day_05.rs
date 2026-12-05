@@ -1,6 +1,6 @@
 use crate::days_module::day::Day;
 use regex::Regex;
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 use std::sync::LazyLock;
 
 pub struct Day05 {}
@@ -39,11 +39,12 @@ fn apply_operation(operation: &str, number: usize) -> usize {
 fn find_all(input: &String, limit: bool) -> usize {
     let operations = input.split_whitespace().collect::<Vec<_>>();
 
-    let mut queue: Vec<(usize, usize)> = vec![(0, 0)];
+    let mut queue: VecDeque<(usize, usize)> = VecDeque::new();
+    queue.push_back((0, 0));
     let mut visited = HashSet::new();
 
     while !queue.is_empty() {
-        let (current, iteration) = queue.pop().unwrap();
+        let (current, iteration) = queue.pop_front().unwrap();
 
         for &operation in &operations {
             let new = apply_operation(operation, current);
@@ -62,11 +63,11 @@ fn find_all(input: &String, limit: bool) -> usize {
             visited.insert(new);
 
             // Only if limited, skip add to queue.
-            if limit && new_iteration > 2 {
+            if limit && new_iteration == 3 {
                 continue;
             }
 
-            queue.push((new, new_iteration));
+            queue.push_back((new, new_iteration));
         }
     }
     visited.iter().sum()
