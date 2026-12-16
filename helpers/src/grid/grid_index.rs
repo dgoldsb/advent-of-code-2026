@@ -1,5 +1,4 @@
-use std::collections::HashSet;
-
+/// A grid position, with `x` as the row and `y` as the column.
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq, Ord, PartialOrd)]
 pub struct GridIndex {
     pub x: isize,
@@ -7,43 +6,30 @@ pub struct GridIndex {
 }
 
 impl GridIndex {
-    pub fn moore_neighborhood(&self) -> HashSet<GridIndex> {
-        let mut result = HashSet::new();
-
-        for x_delta in -1..=1 {
-            for y_delta in -1..=1 {
-                if x_delta == y_delta && x_delta == 0 {
-                    continue;
-                }
-                result.insert(GridIndex {
-                    x: self.x + x_delta,
-                    y: self.y + y_delta,
-                });
-            }
-        }
-
-        result
+    /// The 8 surrounding positions, in reading order (deterministic).
+    pub fn moore_neighborhood(&self) -> [GridIndex; 8] {
+        let (x, y) = (self.x, self.y);
+        [
+            GridIndex { x: x - 1, y: y - 1 },
+            GridIndex { x: x - 1, y },
+            GridIndex { x: x - 1, y: y + 1 },
+            GridIndex { x, y: y - 1 },
+            GridIndex { x, y: y + 1 },
+            GridIndex { x: x + 1, y: y - 1 },
+            GridIndex { x: x + 1, y },
+            GridIndex { x: x + 1, y: y + 1 },
+        ]
     }
 
-    pub fn neumann_neighborhood(&self) -> HashSet<GridIndex> {
-        let mut result = HashSet::new();
-
-        for x_delta in -1..=1 {
-            for y_delta in -1..=1 {
-                if x_delta == 0 && y_delta == 0 {
-                    continue;
-                }
-                if !(x_delta == 0 || y_delta == 0) {
-                    continue;
-                }
-                result.insert(GridIndex {
-                    x: self.x + x_delta,
-                    y: self.y + y_delta,
-                });
-            }
-        }
-
-        result
+    /// The 4 orthogonal positions, in the order up, right, down, left (deterministic).
+    pub fn neumann_neighborhood(&self) -> [GridIndex; 4] {
+        let (x, y) = (self.x, self.y);
+        [
+            GridIndex { x: x - 1, y },
+            GridIndex { x, y: y + 1 },
+            GridIndex { x: x + 1, y },
+            GridIndex { x, y: y - 1 },
+        ]
     }
 }
 
