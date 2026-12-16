@@ -1,8 +1,8 @@
 use crate::days_module::day::Day;
-use std::collections::{HashMap, HashSet, VecDeque};
 use helpers::grid::cell::Cell;
 use helpers::grid::grid_index::GridIndex;
 use helpers::grid::mutable_grid::MutableGrid;
+use std::collections::{HashMap, HashSet, VecDeque};
 
 pub struct Day06 {}
 
@@ -159,7 +159,6 @@ impl Day for Day06 {
     fn part_b(&self, input: &String) -> String {
         // We need to build the grid... Starting from the corners
         let grid = build_grid(input);
-
 
         // With a grid, we can calculate Euclidean distances.
 

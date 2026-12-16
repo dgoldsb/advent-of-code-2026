@@ -5,6 +5,7 @@ use days::days_module::day_03::Day03;
 use days::days_module::day_04::Day04;
 use days::days_module::day_05::Day05;
 use days::days_module::day_06::Day06;
+use days::days_module::day_09::Day09;
 use helpers::fetch_input_with_cache;
 use helpers::submit_answer;
 use std::time::Instant;
@@ -31,7 +32,7 @@ async fn main() {
     days.push(Box::new(Day06 {}));
     // days.push(Box::new(Day07 {}));
     // days.push(Box::new(Day08 {}));
-    // days.push(Box::new(Day09 {}));
+    days.push(Box::new(Day09 {}));
     // days.push(Box::new(Day10 {}));
     // days.push(Box::new(Day11 {}));
     // days.push(Box::new(Day12 {}));

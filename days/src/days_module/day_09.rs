@@ -1,4 +1,10 @@
 use crate::days_module::day::Day;
+use helpers::grid::cell::Cell;
+use helpers::grid::grid_index::{Direction, GridIndex};
+use helpers::grid::mutable_grid::MutableGrid;
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::str::FromStr;
 
 pub struct Day09 {}
 
@@ -11,8 +17,89 @@ impl Day for Day09 {
         9
     }
 
-    fn part_a(&self, _input: &String) -> String {
-        "".to_string()
+    fn part_a(&self, input: &String) -> String {
+        let mut grid = MutableGrid::from_str(input).unwrap();
+        let dead_end = Rc::new(RefCell::new(Cell {
+            index: GridIndex { x: 0, y: 0 },
+            value: '.',
+        }));
+
+        let mut mutated_in_loop = true;
+        while mutated_in_loop {
+            mutated_in_loop = false;
+
+            for cell in grid.iter() {
+                if cell.borrow().value == '.' {
+                    // Determine the available connections.
+                    let connects_left = ['J', '7', '-'].contains(
+                        &grid
+                            .move_from_cell(&cell.borrow().index, &Direction::LEFT)
+                            .unwrap_or(Rc::clone(&dead_end))
+                            .borrow()
+                            .value,
+                    );
+                    let connects_right = ['L', 'F', '-'].contains(
+                        &grid
+                            .move_from_cell(&cell.borrow().index, &Direction::RIGHT)
+                            .unwrap_or(Rc::clone(&dead_end))
+                            .borrow()
+                            .value,
+                    );
+                    let connects_up = ['L', 'J', '|'].contains(
+                        &grid
+                            .move_from_cell(&cell.borrow().index, &Direction::UP)
+                            .unwrap_or(Rc::clone(&dead_end))
+                            .borrow()
+                            .value,
+                    );
+                    let connects_down = ['L', '|', '7'].contains(
+                        &grid
+                            .move_from_cell(&cell.borrow().index, &Direction::DOWN)
+                            .unwrap_or(Rc::clone(&dead_end))
+                            .borrow()
+                            .value,
+                    );
+
+                    // Check if this connects
+                    let mut new_value = None;
+                    if connects_left && connects_right && !connects_up && !connects_down {
+                        new_value = Some('-');
+                    } else if !connects_left && !connects_right && connects_up && connects_down {
+                        new_value = Some('|');
+                    } else if connects_left && !connects_right && connects_up && !connects_down {
+                        new_value = Some('J');
+                    } else if !connects_left && connects_right && connects_up && !connects_down {
+                        new_value = Some('L');
+                    } else if !connects_left && connects_right && connects_up && connects_down {
+                        new_value = Some('F');
+                    } else if connects_left && !connects_right && !connects_up && connects_down {
+                        new_value = Some('7');
+                    }
+
+                    if let Some(v) = new_value {
+                        // If success, fill it in!
+                        cell.borrow_mut().value = v;
+                        mutated_in_loop = true;
+                    }
+                }
+            }
+        }
+
+        grid.print();
+
+        grid
+            .iter()
+            .map(|c| match c.borrow().value {
+                '|' => 2,
+                '-' => 3,
+                'F' => 5,
+                '7' => 7,
+                'L' => 11,
+                'J' => 13,
+                _ => 0,
+            } * (1 + 1000 * c.borrow().index.y + 1 * c.borrow().index.x))
+            .sum::<isize>()
+            .to_string()
     }
 
     fn part_b(&self, _input: &String) -> String {
